@@ -25,7 +25,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Jak zjistím, jaké alergeny výrobky obsahují?", "acceptedAnswer": {"@type": "Answer", "text": "Seznam alergenů vám rádi pošleme. Stačí napsat na info@borsovskedobroty.cz nebo zavolat."}}, {"@type": "Question", "name": "Upečete dort podle našeho přání?", "acceptedAnswer": {"@type": "Answer", "text": "Ano. Do poznámky v objednávce napište nápis, oblíbené příchutě a cokoli dalšího, na čem vám záleží. Pošleme návrh a cenu."}}, {"@type": "Question", "name": "Kam vozíte?", "acceptedAnswer": {"@type": "Answer", "text": "Po Českých Budějovicích a do blízkého okolí."}}, {"@type": "Question", "name": "Jak se platí?", "acceptedAnswer": {"@type": "Answer", "text": "Kartou, hotově nebo na fakturu."}}]}</script>
 <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/figtree-latin.woff2" crossorigin>
-<link rel="preload" as="image" href="img/kolace-detail.webp" imagesrcset="img/kolace-detail-640.webp 640w, img/kolace-detail.webp 1050w" imagesizes="(max-width: 960px) 60vw, 34vw">
+<link rel="preload" as="image" href="img/trubicky.webp" imagesrcset="img/trubicky-640.webp 640w, img/trubicky.webp 825w" imagesizes="(max-width: 960px) 90vw, 42vw">
 <style>
 /* písma jsou na webu, nenačítají se z Googlu (GDPR) */
 @font-face{font-family:'Figtree';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/figtree-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -89,20 +89,19 @@ section{padding:6rem 0}
 .door b{display:block;font:600 1.35rem/1.15 var(--display);font-variation-settings:"SOFT" 100;color:var(--berry-deep)}
 .door span{display:block;color:var(--muted);font-size:.95rem;margin-top:.4rem}
 
-.tray{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:1rem;aspect-ratio:1/1}
-.tray img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:var(--r)}
-.tray img:first-child{grid-row:span 2}
+.tray{aspect-ratio:4/5;max-height:80vh;justify-self:end;width:100%}
+.tray img{width:100%;height:100%;object-fit:cover;border-radius:999px 999px var(--r) var(--r)}
 
 /* vroubkovaný přechod jako okraj loga */
 .scallop{height:22px;background:radial-gradient(circle at 50% 0,var(--from) 15px,var(--to) 15.5px) 0 0/34px 22px repeat-x}
 
 /* ===== oslavy ===== */
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5rem 2rem}
 .item .pic{aspect-ratio:3/4;border-radius:999px 999px var(--r) var(--r);overflow:hidden}
 .item img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .item:hover img{transform:scale(1.04)}
-.item h3{font-size:1.35rem;margin:1.1rem 0 .35rem;text-align:center}
-.item p{color:var(--muted);font-size:.97rem;text-align:center}
+.item h3{font-size:1.35rem;margin:1.4rem 0 .6rem;text-align:center}
+.item p{color:var(--muted);font-size:.97rem;line-height:1.6;text-align:center;max-width:16rem;margin-inline:auto}
 .also{text-align:center;margin-top:3rem;color:var(--muted)}
 .also b{color:var(--ink);font-weight:600}
 
@@ -174,6 +173,7 @@ form.sent .thanks{display:block}
 .box .price small{font-size:1rem;color:var(--muted);font-weight:500}
 .terms{max-width:none!important;display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 2.2rem;margin-top:2.8rem;padding-top:1.8rem;border-top:1px solid var(--line);color:var(--muted);font-size:.98rem}
 .terms b{color:var(--ink);font-weight:600}
+.menu-cta{text-align:center;margin-top:2rem}
 .lead-box{background:var(--berry-deep);border-radius:32px;padding:clamp(1.6rem,4vw,3.2rem);display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
 .lead-box h3{font-size:clamp(1.8rem,3.2vw,2.5rem)}
 .lead-box p{color:#f3cdd6;margin-top:1rem}
@@ -273,7 +273,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid #ffffff22;padding-top:1.6rem;
   .products{grid-template-columns:repeat(2,1fr)}
   .arch{max-width:420px;margin-inline:auto;width:100%}
   footer .wrap{grid-template-columns:1fr 1fr}
-  .tray{aspect-ratio:16/10}
+  .tray{aspect-ratio:1/1;max-width:30rem;justify-self:center}
   .arch{max-width:320px}
   .menu-btn{display:block;margin-left:auto}
   .top .btn{margin-left:.5rem}
@@ -287,7 +287,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid #ffffff22;padding-top:1.6rem;
   .day:not(.on){display:none}
   .day{min-height:0}
   .top .btn,.menu-btn{padding:.7rem 1rem;font-size:.95rem}
-  .tray{aspect-ratio:4/3}
+  .tray{aspect-ratio:1/1}
   .owner{max-width:20rem}
   .arch{max-width:240px}
   .box img{width:7.5rem;height:7.5rem}
@@ -339,9 +339,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid #ffffff22;padding-top:1.6rem;
       </div>
     </div>
     <div class="tray">
-      <img src="img/kolace-detail.webp" srcset="img/kolace-detail-640.webp 640w, img/kolace-detail.webp 1050w" sizes="(max-width: 960px) 60vw, 34vw" alt="Makové a tvarohové koláče s drobenkou" width="1050" height="1400" fetchpriority="high">
-      <img src="img/tac-snidane.webp" srcset="img/tac-snidane-640.webp 640w, img/tac-snidane.webp 1060w" sizes="(max-width: 960px) 60vw, 34vw" alt="Snídaňový tác s croissantem, jogurtem a buchtou" width="1060" height="1163">
-      <img src="img/trubicky.webp" srcset="img/trubicky-640.webp 640w, img/trubicky.webp 825w" sizes="(max-width: 960px) 60vw, 34vw" alt="Trubičky se šlehačkovým krémem" width="825" height="1100" loading="lazy">
+      <img src="img/trubicky.webp" srcset="img/trubicky-640.webp 640w, img/trubicky.webp 825w" sizes="(max-width: 960px) 90vw, 42vw" alt="Kremrole plné šlehačky" width="825" height="1100" fetchpriority="high">
     </div>
   </div>
 </section>
@@ -494,6 +492,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid #ffffff22;padding-top:1.6rem;
         </article>
       </div>
       <p class="terms"><span>Objednávejte <b>den předem do 13:00</b></span><span>Nejméně <b>6 boxů</b> na objednávku</span></p>
+      <p class="menu-cta"><a class="btn" href="#poptavka-firma">Objednat snídaně pro tým</a></p>
     </div>
 
     <div class="lead-box rv" id="poptavka-firma">
